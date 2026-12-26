@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Md Ibrahim: portfolio
 
-## Getting Started
+Next.js (App Router, JavaScript only), Tailwind CSS and Framer Motion. The content comes from the
+Express API in `backend/`, and is edited at `/admin`.
 
-First, run the development server:
+## Start
 
-```bash
+Start the backend first, see [backend/README.md](backend/README.md). The site cannot run or build without it.
+Then, in a second terminal:
+
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site is at `http://localhost:3000`, the dashboard at `http://localhost:3000/admin`.
+Copy `.env.example` to `.env.local` only if you need other settings.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+`npm run lint` checks the code and `npm run build` makes the production build.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+- `src/app/(site)/` public pages
+- `src/app/admin/` login and dashboard
+- `src/components/ui/` buttons, cards, badges, form fields
+- `src/components/layout/` header, footer, container, section
+- `src/components/sections/` home page sections
+- `src/components/admin/` dashboard parts
+- `src/lib/content.js` reads all public content, cached until something is saved in `/admin`
+- `src/lib/admin-resources.js` the fields of every dashboard form
+- `DESIGN.md` design rules
 
-To learn more about Next.js, take a look at the following resources:
+## How the site and the API talk
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The browser only calls `/api/...` on this site, and `next.config.mjs` passes that on to `API_URL`.
+The login cookie is therefore a first-party cookie. The API checks it on every admin request; the
+redirect to the login page is only for convenience.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To add a field: add it to `backend/prisma/schema.prisma`, `backend/src/schemas/content.js` and
+`src/lib/admin-resources.js`, then show it in a section.
