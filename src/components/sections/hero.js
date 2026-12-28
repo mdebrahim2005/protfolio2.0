@@ -36,7 +36,7 @@ export async function Hero() {
         <h1 id="hero-heading" className="max-w-[10.5em] text-display">
           <AnimatedText text={headline} immediate />
         </h1>
-        <p className="mt-5 max-w-lg text-lead text-muted">{intro}</p>
+        <p className="mt-5 max-w-lg text-lead text-pretty text-muted">{intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button href="/#projects">See my projects</Button>
           <Button href="/#contact" variant="secondary">
