@@ -25,9 +25,9 @@ export async function Contact() {
     >
       <div className="grid gap-14 lg:grid-cols-[3fr_2fr] lg:gap-20">
         <ContactForm />
-        <dl className="grid content-start gap-5">
+        <dl className="content-start">
           {links.map((link) => (
-            <div key={link.term}>
+            <div key={link.term} className="border-b border-border py-3 first:pt-0">
               <dt className="text-muted">{link.term}</dt>
               <dd>
                 <TextLink href={link.href} className="break-all">

@@ -1,19 +1,11 @@
 "use client";
 
-// Runs before the first paint, so a dark-mode visitor never sees a light flash.
-// Order: saved choice, then the system setting. Until the visitor picks a theme,
-// it also follows system changes live.
+// The site is dark until the visitor picks the light theme. Runs before the first paint,
+// so somebody who picked it never sees a dark flash.
 const script = `(function(){
-  var root=document.documentElement;
-  var system=matchMedia("(prefers-color-scheme: dark)");
-  function apply(){
-    var saved=null;
-    try{saved=localStorage.getItem("theme")}catch(e){}
-    var valid=saved==="dark"||saved==="light";
-    root.setAttribute("data-theme",valid?saved:(system.matches?"dark":"light"));
-  }
-  apply();
-  system.addEventListener("change",apply);
+  var saved=null;
+  try{saved=localStorage.getItem("theme")}catch(e){}
+  document.documentElement.setAttribute("data-theme",saved==="light"?"light":"dark");
 })()`;
 
 // Only the server's copy runs. React warns about a runnable script that it renders in

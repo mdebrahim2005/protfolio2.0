@@ -5,8 +5,7 @@ export function applyTheme() {
   try {
     saved = localStorage.getItem("theme");
   } catch {
-    // Storage can be blocked; the system setting decides then.
+    // Storage can be blocked; the site is dark then.
   }
-  const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : system;
+  document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
 }

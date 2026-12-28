@@ -32,7 +32,7 @@ export function DeleteButton({ name, onDelete }) {
         onClose={() => setError(null)}
         className="m-auto w-full max-w-md rounded-card border border-border bg-surface p-6 text-foreground backdrop:bg-background/80"
       >
-        <p className="font-display text-title font-semibold wrap-break-word">Delete “{name}”?</p>
+        <p className="text-title font-medium wrap-break-word">Delete “{name}”?</p>
         <p className="mt-2 text-muted">This cannot be undone.</p>
         {error && (
           <p role="alert" className="mt-4 text-danger">

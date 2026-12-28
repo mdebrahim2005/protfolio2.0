@@ -34,7 +34,7 @@ export async function Skills() {
             <dt className="text-muted">{label}</dt>
             <dd>
               <ul
-                className={`flex flex-wrap gap-x-8 gap-y-2 font-display font-semibold tracking-tight ${sizes[value]}`}
+                className={`flex flex-wrap gap-x-8 gap-y-2 font-medium tracking-tight ${sizes[value]}`}
               >
                 {names.map((name) => (
                   <li key={name}>{name}</li>

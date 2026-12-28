@@ -46,9 +46,9 @@ export default function StyleGuidePage() {
 
       <Section id="type" title="Typography">
         <div className="grid gap-6">
-          <p className="font-display text-display font-semibold tracking-tight">Display</p>
-          <p className="font-display text-heading font-semibold tracking-tight">Heading</p>
-          <p className="font-display text-title font-semibold tracking-tight">Title</p>
+          <p className="text-display font-medium tracking-tight">Display</p>
+          <p className="text-heading font-medium tracking-tight">Heading</p>
+          <p className="text-title font-medium tracking-tight">Title</p>
           <p className="text-lead">Lead text introduces a section.</p>
           <p className="max-w-prose">Body text is for reading. Lines stay short enough to follow easily.</p>
           <p className="text-small text-muted">Small text for hints and labels.</p>

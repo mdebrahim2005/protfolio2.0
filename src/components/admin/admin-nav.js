@@ -45,7 +45,7 @@ export function AdminNav() {
               href={href}
               onClick={() => setIsOpen(false)}
               aria-current={pathname === href ? "page" : undefined}
-              className="flex min-h-11 items-center rounded-control px-3 text-muted transition-colors hover:text-foreground aria-[current=page]:bg-raised aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+              className="flex min-h-11 items-center rounded-control px-4 text-muted transition-colors hover:text-foreground aria-[current=page]:bg-primary aria-[current=page]:font-medium aria-[current=page]:text-on-primary"
             >
               {label}
             </Link>

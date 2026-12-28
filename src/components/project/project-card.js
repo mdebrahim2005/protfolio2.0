@@ -1,28 +1,33 @@
-import Link from "next/link";
+import { TextLink } from "@/components/ui/text-link";
 import { cn } from "@/lib/cn";
 import { ProjectCover } from "./project-cover";
+import { ProjectLinks } from "./project-links";
 
-// `wide` places the cover beside the text. The link covers the whole card.
-export function ProjectCard({ project, wide = false, headingLevel: Heading = "h3" }) {
+// The picture is left and right in turn. Tilt follows the mouse over the whole <article>.
+export function ProjectCard({ project, index, headingLevel: Heading = "h3" }) {
+  const isPictureRight = index % 2 === 1;
+
   return (
     <article
-      className={cn("group relative grid gap-5", wide && "md:grid-cols-[3fr_2fr] md:items-center md:gap-10")}
+      className={cn(
+        "grid overflow-hidden rounded-card bg-surface",
+        isPictureRight ? "md:grid-cols-[1fr_1.35fr]" : "md:grid-cols-[1.35fr_1fr]",
+      )}
     >
       <ProjectCover
         project={project}
-        sizes={wide ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+        index={index}
+        sizes="(min-width: 1240px) 650px, (min-width: 768px) 57vw, 100vw"
+        className={cn("min-h-60 md:min-h-96", isPictureRight && "md:order-last")}
       />
-      <div>
-        <Heading className={wide ? "text-heading" : "text-subheading"}>
-          <Link
-            href={`/projects/${project.slug}`}
-            className="decoration-accent decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
-          >
-            {project.title}
-          </Link>
-        </Heading>
-        <p className="mt-3 max-w-prose">{project.summary}</p>
-        <p className="mt-3 text-small text-muted">{project.skills.join(", ")}</p>
+      <div className="self-center p-7 md:p-10">
+        <Heading className="text-subheading">{project.title}</Heading>
+        <p className="mt-3 max-w-prose text-muted">{project.summary}</p>
+        {project.skills.length > 0 && <p className="mt-3 text-small text-muted">{project.skills.join(", ")}</p>}
+        <ProjectLinks project={project} className="mt-6" />
+        <TextLink href={`/projects/${project.slug}`} className="mt-3">
+          Read more<span className="sr-only"> about {project.title}</span>
+        </TextLink>
       </div>
     </article>
   );

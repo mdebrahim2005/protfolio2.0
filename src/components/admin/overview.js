@@ -41,10 +41,10 @@ export function Overview() {
       </section>
       <section>
         <h2 className="text-subheading">Your content</h2>
-        <ul className="mt-4 border-t border-border">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((row) => (
-            <li key={row.href} className="border-b border-border">
-              <Link href={row.href} className="flex min-h-14 items-center justify-between gap-4 underline-offset-4 hover:underline">
+            <li key={row.href}>
+              <Link href={row.href} className="grid h-full gap-1 rounded-control bg-surface px-5 py-4 transition-colors hover:bg-raised">
                 <span className="font-medium">{row.label}</span>
                 <span className="text-muted">{row.text}</span>
               </Link>

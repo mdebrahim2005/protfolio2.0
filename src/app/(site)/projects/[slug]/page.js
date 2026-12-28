@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/container";
 import { AnimatedText } from "@/components/motion/animated-text";
 import { ProjectCover } from "@/components/project/project-cover";
-import { Button } from "@/components/ui/button";
+import { ProjectLinks } from "@/components/project/project-links";
 import { TextLink } from "@/components/ui/text-link";
+import { cn } from "@/lib/cn";
 import { getProject, getProjects } from "@/lib/content";
 import { staticSlugs } from "@/lib/static-slugs";
 
@@ -26,18 +27,6 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function LinedList({ items }) {
-  return (
-    <ul className="mt-5 border-t border-border">
-      {items.map((item) => (
-        <li key={item} className="border-b border-border py-3.5">
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export default async function ProjectPage({ params }) {
   const { slug } = await params;
   const projects = await getProjects();
@@ -54,34 +43,41 @@ export default async function ProjectPage({ params }) {
         <AnimatedText text={project.title} immediate />
       </h1>
       <p className="mt-5 max-w-2xl text-lead text-muted">{project.summary}</p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        {project.liveUrl && <Button href={project.liveUrl}>Open the live site</Button>}
-        {project.repoUrl && (
-          <Button href={project.repoUrl} variant="secondary">
-            Read the code
-          </Button>
-        )}
-      </div>
+      <ProjectLinks project={project} className="mt-8" />
 
-      <div className="mt-12">
-        <ProjectCover project={project} sizes="(min-width: 1152px) 1088px, 100vw" preload />
-      </div>
+      <ProjectCover
+        project={project}
+        index={index}
+        sizes="(min-width: 1240px) 1100px, 100vw"
+        preload
+        className={cn("mt-12 min-h-60 rounded-card", project.cover && "md:min-h-[32rem]")}
+      />
 
-      <div className="mt-14 grid gap-12 md:grid-cols-[3fr_2fr] lg:gap-20">
+      <div className="mt-14 grid gap-12 md:grid-cols-2 lg:gap-20">
         <div>
-          {project.features.length > 0 && (
-            <div className="mb-12">
-              <h2 className="text-subheading">What it does</h2>
-              <LinedList items={project.features} />
-            </div>
-          )}
           <h2 className="text-subheading">How it works</h2>
-          <p className="mt-4 max-w-prose whitespace-pre-line">{project.details}</p>
+          <p className="mt-4 max-w-prose whitespace-pre-line text-muted">{project.details}</p>
+          {project.skills.length > 0 && (
+            <ul aria-label="Built with" className="mt-6 flex flex-wrap gap-2.5">
+              {project.skills.map((skill) => (
+                <li key={skill} className="rounded-full bg-surface px-4 py-1.5">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          )}
+          <ProjectLinks project={project} className="mt-8" />
         </div>
-        {project.skills.length > 0 && (
+        {project.features.length > 0 && (
           <div>
-            <h2 className="text-subheading">Built with</h2>
-            <LinedList items={project.skills} />
+            <h2 className="text-subheading">What it does</h2>
+            <ul className="mt-3">
+              {project.features.map((feature) => (
+                <li key={feature} className="border-b border-border py-3.5">
+                  {feature}
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>

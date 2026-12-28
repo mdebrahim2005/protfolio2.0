@@ -12,7 +12,7 @@ export async function Testimonials() {
         {testimonials.map((item, index) => (
           <Reveal key={item.id} delay={index * 0.1}>
             <figure>
-              <blockquote className="font-display text-subheading font-semibold tracking-tight text-balance">
+              <blockquote className="text-subheading font-medium tracking-tight text-balance">
                 <p>“{item.quote}”</p>
               </blockquote>
               <figcaption className="mt-5">

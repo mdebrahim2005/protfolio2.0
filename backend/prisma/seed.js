@@ -70,6 +70,7 @@ const projects = [
       "A chart of how you keep in touch",
     ],
     skills: ["Next.js", "React.js", "Tailwind CSS", "Recharts"],
+    liveUrl: "https://keenkeeper.netlify.app",
     repoUrl: "https://github.com/mdebrahim2005/Keen-Keeper",
   },
 ];

@@ -18,7 +18,7 @@ export default function DashboardLayout({ children }) {
   return (
     <div className="mx-auto min-h-dvh w-full max-w-7xl px-5 md:px-8">
       <header className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 border-b border-border">
-        <Link href="/admin" className="flex min-h-11 items-center font-display text-title font-semibold">
+        <Link href="/admin" className="flex min-h-11 items-center text-title font-medium">
           Dashboard
         </Link>
         <div className="-mr-5 flex items-center">

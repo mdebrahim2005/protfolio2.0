@@ -1,6 +1,6 @@
 # Md Ibrahim: portfolio
 
-Next.js (App Router, JavaScript only), Tailwind CSS, Framer Motion and three.js. The content comes from the
+Next.js (App Router, JavaScript only), Tailwind CSS and Framer Motion. The content comes from the
 Express API in `backend/`, and is edited at `/admin`.
 
 ## Start
@@ -26,7 +26,7 @@ To put the site online, see [DEPLOYMENT.md](DEPLOYMENT.md).
 - `src/app/admin/` login and dashboard
 - `src/components/ui/` buttons, cards, badges, form fields
 - `src/components/layout/` header, footer, container, section
-- `src/components/story/` the 3D opening of the home page
+- `src/components/stack/` the 3D cards on the home page
 - `src/components/sections/` the other home page sections
 - `src/components/admin/` dashboard parts
 - `src/lib/content.js` reads all public content, cached until something is saved in `/admin`

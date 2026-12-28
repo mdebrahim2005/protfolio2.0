@@ -1,11 +1,10 @@
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { Outfit } from "next/font/google";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
+const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 
 export const metadata = {
   title: { default: `${site.name} | ${site.role}`, template: `%s | ${site.name}` },
@@ -21,10 +20,10 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      data-theme="light"
+      data-theme="dark"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geist.variable} ${bricolage.variable}`}
+      className={outfit.variable}
     >
       <head>
         <ThemeScript />

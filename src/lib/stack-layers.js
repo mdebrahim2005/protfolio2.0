@@ -1,5 +1,5 @@
-// The layers of the 3D model on the home page, front to back. The skills are looked up
-// by name, so their level always comes from the database.
+// The 3D cards on the home page, front to back. The first skill is written on the card.
+// The skills are looked up by name, so their level always comes from the database.
 export const stackLayers = [
   {
     title: "Interface",

@@ -9,9 +9,9 @@ export async function SiteHeader() {
   const [{ name, meetingUrl }, links] = await Promise.all([getProfile(), getNavLinks()]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <Container className="flex h-16 items-center justify-between">
-        <Link href="/" className="flex min-h-11 items-center font-display text-title font-semibold">
+    <header className="sticky top-0 z-40 bg-background">
+      <Container className="flex h-18 items-center justify-between">
+        <Link href="/" className="flex min-h-11 items-center text-title font-medium">
           {name}
         </Link>
 

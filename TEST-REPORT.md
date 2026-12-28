@@ -27,13 +27,11 @@ API tests: 39 of 39. Lint and production build: no errors.
 - Vercel would not have recognised the API's server file.
 - 4 warnings about vulnerable packages behind Prisma's command line tool.
 - Project pages scrolled sideways by 7 px at 1024 px.
-- The 3D scene loads after the page, is prepared in the background, and gives way to the photo on devices that are too
-  slow. Largest paint on a simulated slow phone: 7.3 s before, 2.4 s now.
+- The three.js scene was replaced by 3D cards made with CSS (28 December 2026). The library is gone.
 
 ## Known limits
 
-- Lighthouse performance of the home page is 65 (phone) and 67 (desktop). The cause is the 3D scene: its test
-  browser needs a long time to prepare it. In normal Chrome on an old Intel laptop it runs at about 53 frames per second.
-- The 97 for accessibility comes from text that is measured before its scroll animation shows it.
-- Not tested: real phones, Safari and Firefox, a screen reader, and the slow-device fallback on a real slow device.
+- After the new design, Lighthouse for a simulated phone: performance 75 (was 65), accessibility 100, best practices 100,
+  SEO 100, largest paint 2.2 s. The rest of the performance score is JavaScript for the animations.
+- Not tested: real phones, Safari and Firefox, and a screen reader.
 - Only testable after deployment: Vercel itself, HTTPS, Neon, and visitor addresses behind Vercel.

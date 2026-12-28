@@ -6,7 +6,7 @@ export async function Services() {
   if (services.length === 0) return null;
 
   return (
-    <Section id="services" title="What I can help with" tone="surface">
+    <Section id="services" title="What I can help with" tone="sand">
       <ul className="border-t border-border">
         {services.map((service) => (
           <li

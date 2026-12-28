@@ -19,7 +19,7 @@ function Select({ field, label, value, error, options, onChange }) {
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={message ? `${id}-message` : undefined}
-        className="min-h-11 w-full rounded-control border border-control bg-surface px-3"
+        className="min-h-11 w-full rounded-control border border-control bg-background px-3"
       >
         <option value="">{field.emptyLabel}</option>
         {options.map((option) => (

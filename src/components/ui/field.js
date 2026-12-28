@@ -21,7 +21,7 @@ export function Field({ label, hint, error, multiline = false, action, ...props 
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           className={cn(
-            "min-h-11 w-full rounded-control border bg-surface px-4 py-2.5 placeholder:text-muted disabled:opacity-50",
+            "min-h-11 w-full rounded-control border bg-background px-4 py-2.5 placeholder:text-muted disabled:opacity-50",
             action && "pr-12 [&::-ms-reveal]:hidden",
             error ? "border-danger" : "border-control",
           )}

@@ -49,7 +49,7 @@ export async function SkillBackground() {
             }}
             // Phones have room for half of them.
             className={cn(
-              "absolute opacity-45 motion-reduce:animate-none! max-sm:scale-75 max-sm:opacity-35",
+              "absolute opacity-20 motion-reduce:animate-none! max-sm:scale-75 max-sm:opacity-15",
               index % 2 === 1 && "max-sm:hidden",
             )}
           >

@@ -13,10 +13,10 @@ const portrait = await readFile(join(process.cwd(), "src/assets/ibrahim-portrait
 // so the dark theme colors are repeated.
 export default function OpenGraphImage() {
   return new ImageResponse(
-    <div style={{ display: "flex", width: "100%", height: "100%", background: "#0d1320", color: "#eef1f6" }}>
+    <div style={{ display: "flex", width: "100%", height: "100%", background: "#16120e", color: "#f6eee2" }}>
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, padding: 72 }}>
         <div style={{ fontSize: 92, letterSpacing: -3 }}>{site.name}</div>
-        <div style={{ fontSize: 38, marginTop: 20, color: "#f5b547" }}>{site.role}</div>
+        <div style={{ fontSize: 38, marginTop: 20, color: "#ff8d7b" }}>{site.role}</div>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`data:image/jpeg;base64,${portrait}`} width={534} height={630} alt="" />

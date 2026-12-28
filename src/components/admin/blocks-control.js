@@ -31,7 +31,7 @@ export function BlocksControl({ label, value: blocks, error, onChange }) {
                 aria-label={`Type of block ${index + 1}`}
                 value={block.type}
                 onChange={(event) => update(index, { type: event.target.value })}
-                className="min-h-11 rounded-control border border-control bg-surface px-3"
+                className="min-h-11 rounded-control border border-control bg-background px-3"
               >
                 {types.map((type) => (
                   <option key={type.value} value={type.value}>
@@ -56,7 +56,7 @@ export function BlocksControl({ label, value: blocks, error, onChange }) {
               rows={block.type === "heading" ? 1 : 5}
               value={block.text}
               onChange={(event) => update(index, { text: event.target.value })}
-              className={`w-full rounded-control border border-control bg-surface px-4 py-2.5 ${block.type === "code" ? "font-mono text-small" : ""}`}
+              className={`w-full rounded-control border border-control bg-background px-4 py-2.5 ${block.type === "code" ? "font-mono text-small" : ""}`}
             />
           </li>
         ))}

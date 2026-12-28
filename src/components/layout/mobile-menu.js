@@ -55,7 +55,7 @@ export function MobileMenu({ links }) {
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="block py-4 font-display text-title font-semibold"
+                    className="block py-4 text-title font-medium"
                   >
                     {link.label}
                   </Link>
