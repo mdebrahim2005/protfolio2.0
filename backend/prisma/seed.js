@@ -106,9 +106,9 @@ export async function seed(prisma) {
       await tx.profile.create({
         data: {
           name: "Md Ibrahim",
-          role: "Aspiring Full-Stack Web Developer",
+          role: "Full-Stack Web Developer",
           headline: "I’m Ibrahim. I build websites with Next.js and React.",
-          intro: "The frontend is where I’m strongest. Now I’m working towards full-stack, with Node.js, Prisma and PostgreSQL.",
+          intro: "I work across the full stack: Next.js and React on the frontend, with Node.js, Prisma and PostgreSQL behind it.",
           about: [
             "I’m a web developer who likes taking an idea and turning it into something people can open and use. Most of my time goes into interfaces: layout, type, spacing and how a page feels on a phone.",
             "I’m still learning, and I say so. My backend skills are growing, and I’m studying Python and AI tools to automate everyday work.",
@@ -156,7 +156,7 @@ export async function seed(prisma) {
       await tx.processStep.createMany({ data: processSteps });
       await tx.seoPage.createMany({
         data: [
-          { page: "home", title: "Md Ibrahim | Aspiring Full-Stack Web Developer", description: "Portfolio of Md Ibrahim, an aspiring full-stack web developer in Bangladesh working with Next.js, React and Tailwind CSS." },
+          { page: "home", title: "Md Ibrahim | Full-Stack Web Developer", description: "Portfolio of Md Ibrahim, a full-stack web developer in Bangladesh working with Next.js, React and Tailwind CSS." },
           { page: "projects", title: "Projects", description: "Websites and apps built by Md Ibrahim with Next.js, React and Tailwind CSS." },
           { page: "blog", title: "Blog", description: "Notes by Md Ibrahim on building websites and learning full-stack development." },
         ],

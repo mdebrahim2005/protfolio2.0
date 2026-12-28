@@ -12,9 +12,9 @@ function getSiteUrl() {
 
 export const site = {
   name: "Md Ibrahim",
-  role: "Aspiring Full-Stack Web Developer",
+  role: "Full-Stack Web Developer",
   description:
-    "Portfolio of Md Ibrahim, an aspiring full-stack web developer in Bangladesh working with Next.js, React and Tailwind CSS.",
+    "Portfolio of Md Ibrahim, a full-stack web developer in Bangladesh working with Next.js, React and Tailwind CSS.",
   url: getSiteUrl(),
 };
 

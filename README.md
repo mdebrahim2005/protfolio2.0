@@ -9,8 +9,8 @@ Every project, skill and text on the site comes from the database, and I change 
 
 ## About me
 
-I'm Md Ibrahim, an aspiring full-stack web developer in Bangladesh. The frontend is where I'm strongest, with
-Next.js, React and Tailwind CSS. Now I'm working towards full-stack, with Node.js, Prisma and PostgreSQL.
+I'm Md Ibrahim, a full-stack web developer in Bangladesh. I work across the full stack: Next.js, React
+and Tailwind CSS on the frontend, with Node.js, Prisma and PostgreSQL behind it.
 
 [Portfolio](https://mdibrahim5.vercel.app) · [GitHub](https://github.com/mdebrahim2005) · [Facebook](https://www.facebook.com/id.ebrahim.58) · [Contact me](https://mdibrahim5.vercel.app/#contact)
 
