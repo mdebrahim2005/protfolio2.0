@@ -22,7 +22,7 @@ export function profileRouter(prisma) {
 export function contactDetailsRouter(prisma) {
   const router = Router();
   const where = { id: 1 };
-  const select = { email: true, whatsapp: true };
+  const select = { email: true, whatsapp: true, meetingUrl: true };
 
   router.get("/", async (req, res) => sendSuccess(res, await prisma.profile.findUnique({ where, select })));
 

@@ -1,15 +1,17 @@
 import { Reveal } from "@/components/motion/reveal";
 import { EmptyState } from "@/components/ui/empty-state";
 import { TextLink } from "@/components/ui/text-link";
+import { getSocialLinks } from "@/lib/content";
 import { ProjectCard } from "./project-card";
 
 // The first project is shown large, the others in two columns.
-export function ProjectList({ projects, headingLevel }) {
+export async function ProjectList({ projects, headingLevel }) {
   if (projects.length === 0) {
+    const github = (await getSocialLinks()).find((link) => link.label === "GitHub");
     return (
       <EmptyState title="No projects here yet">
-        <p>My code is on GitHub in the meantime.</p>
-        <TextLink href="https://github.com/mdebrahim2005">Open GitHub</TextLink>
+        <p>The first one is on its way.</p>
+        {github && <TextLink href={github.href}>See my code on GitHub</TextLink>}
       </EmptyState>
     );
   }

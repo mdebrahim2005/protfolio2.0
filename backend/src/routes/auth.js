@@ -16,6 +16,8 @@ export function authRouter({ prisma, env, loginLimit }) {
     // One message for both cases, so nobody can find out which part was wrong.
     if (!admin) throw new AppError(401, "WRONG_LOGIN", "The email or password is wrong");
 
+    // Only failed logins count towards the limit.
+    await loginLimit.resetKey(req.visitor);
     setSessionCookie(res, env, await createSession(prisma, admin.id));
     sendSuccess(res, { email: admin.email });
   });

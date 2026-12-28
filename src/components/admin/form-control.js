@@ -1,6 +1,7 @@
 "use client";
 
 import { Field } from "@/components/ui/field";
+import { PasswordField } from "@/components/ui/password-field";
 import { BlocksControl } from "./blocks-control";
 import { MediaControl } from "./media-control";
 import { SelectControl } from "./select-control";
@@ -40,8 +41,9 @@ export function FormControl({ field, value, error, onChange }) {
   }
 
   const isMultiline = type === "textarea" || type === "lines";
+  const Control = type === "password" ? PasswordField : Field;
   return (
-    <Field
+    <Control
       label={label}
       name={name}
       type={isMultiline ? undefined : type}

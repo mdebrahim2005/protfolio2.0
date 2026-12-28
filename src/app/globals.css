@@ -81,6 +81,28 @@
   --radius-card: 0.875rem;
 }
 
+/* Three slow routes for the logos behind the pages. Each one ends where it starts. */
+@keyframes drift-1 {
+  25% { transform: translate3d(9vw, -12vh, 120px) rotateY(50deg) rotateZ(8deg); }
+  50% { transform: translate3d(16vw, 6vh, -160px) rotateY(-30deg) rotateZ(-10deg); }
+  75% { transform: translate3d(4vw, 14vh, 60px) rotateY(-55deg) rotateZ(6deg); }
+}
+@keyframes drift-2 {
+  25% { transform: translate3d(-10vw, 10vh, -140px) rotateY(-50deg) rotateZ(-8deg); }
+  50% { transform: translate3d(-15vw, -8vh, 130px) rotateY(35deg) rotateZ(12deg); }
+  75% { transform: translate3d(-3vw, -15vh, 0) rotateY(55deg) rotateZ(-6deg); }
+}
+@keyframes drift-3 {
+  33% { transform: translate3d(7vw, 16vh, 140px) rotateX(35deg) rotateZ(-12deg); }
+  66% { transform: translate3d(-9vw, 9vh, -120px) rotateY(50deg) rotateZ(10deg); }
+}
+
+/* One letter of a heading, see AnimatedText. */
+@keyframes letter-in {
+  from { opacity: 0; transform: perspective(500px) translateY(0.45em) rotateX(-85deg); }
+  60% { opacity: 1; transform: perspective(500px) translateY(-0.04em) rotateX(14deg); }
+}
+
 /* 3. Base styles */
 @layer base {
   html {
@@ -95,6 +117,16 @@
   h2,
   h3 {
     @apply font-display font-semibold tracking-tight text-balance;
+  }
+
+  [data-letter] {
+    animation: letter-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-letter] {
+      animation: none;
+    }
   }
 
   :focus-visible {

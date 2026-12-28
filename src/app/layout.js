@@ -15,7 +15,8 @@ export const metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// suppressHydrationWarning: ThemeScript changes data-theme before React starts.
+// suppressHydrationWarning: before React starts, ThemeScript changes data-theme on <html>
+// and some browser extensions add their own attributes to <body>.
 export default function RootLayout({ children }) {
   return (
     <html
@@ -28,10 +29,10 @@ export default function RootLayout({ children }) {
       <head>
         <ThemeScript />
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}[data-letter]{animation:none!important}`}</style>
         </noscript>
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

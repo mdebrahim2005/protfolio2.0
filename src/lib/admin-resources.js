@@ -166,6 +166,13 @@ export const forms = {
   contactDetails: [
     { name: "email", label: "Email", type: "email", optional: true, hint: "Visitors can see this" },
     { name: "whatsapp", label: "WhatsApp number", type: "tel", optional: true, hint: "Start with + and the country code" },
+    {
+      name: "meetingUrl",
+      label: "Google meeting page",
+      type: "url",
+      optional: true,
+      hint: "The link of your booking page in Google Calendar. It adds a meeting button to the top of the site",
+    },
   ],
   seo: [
     { name: "title", label: "Title", hint: "Up to 70 characters. Search results show it as the link" },

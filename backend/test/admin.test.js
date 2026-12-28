@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { after, before, describe, test } from "node:test";
+import { after, before, beforeEach, describe, test } from "node:test";
 import { seed } from "../prisma/seed.js";
-import { createApp } from "../src/app.js";
+import { createApp } from "../src/create-app.js";
 import { parseEnv } from "../src/config/env.js";
 import { createPrisma } from "../src/lib/prisma.js";
 import { saveAdmin } from "../src/services/auth.js";
@@ -58,6 +58,8 @@ describe("admin API", { skip: url ? false : "TEST_DATABASE_URL is not set" }, ()
     await saveAdmin(prisma, EMAIL, PASSWORD);
     base = await start();
   });
+  // Limits are stored in the database, so one test would block the next.
+  beforeEach(() => prisma.rateLimit.deleteMany());
   after(async () => {
     servers.forEach((server) => server.close());
     await emptyDatabase();
@@ -218,6 +220,12 @@ describe("admin API", { skip: url ? false : "TEST_DATABASE_URL is not set" }, ()
     assert.equal((await call("PUT", "/admin/profile", { ...profile, about: [] })).status, 400);
     await call("PUT", "/admin/profile", profile);
     assert.equal((await call("PUT", "/admin/contact-details", contact)).data.email, "me@example.com");
+    const meetingUrl = "https://calendar.app.google/abc123";
+    assert.equal((await call("PUT", "/admin/contact-details", { ...contact, meetingUrl })).data.meetingUrl, meetingUrl);
+    assert.equal((await call("GET", "/content")).data.profile.meetingUrl, meetingUrl);
+    for (const wrong of ["https://evil.example/calendar.app.google/x", "javascript:alert(1)"]) {
+      assert.equal((await call("PUT", "/admin/contact-details", { ...contact, meetingUrl: wrong })).status, 400);
+    }
     await call("PUT", "/admin/profile", { ...profile, name: "N2" });
     const saved = await prisma.profile.findFirst();
     assert.deepEqual([saved.name, saved.email], ["N2", "me@example.com"]);
@@ -264,5 +272,23 @@ describe("admin API", { skip: url ? false : "TEST_DATABASE_URL is not set" }, ()
     const again = await login("another-test-password");
     assert.equal((await call("POST", "/admin/account/logout-others")).data.loggedOut, 1);
     assert.equal((await call("GET", "/auth/me", undefined, again)).status, 401);
+  });
+
+  test("failed logins are counted together by every copy of the API", async () => {
+    const copies = [await start({ limits: { failedLogins: 3 } }), await start({ limits: { failedLogins: 3 } })];
+    const attempt = async (copy, password) => (await login(password, { base: copies[copy] })).status;
+
+    assert.deepEqual([await attempt(0, "wrong"), await attempt(1, "wrong")], [401, 401]);
+    // The right password clears the count.
+    assert.equal(await attempt(0, "another-test-password"), 200);
+    assert.deepEqual([await attempt(0, "wrong"), await attempt(1, "wrong"), await attempt(0, "wrong")], [401, 401, 401]);
+    assert.equal(await attempt(1, "wrong"), 429);
+
+    // No address of a visitor is stored.
+    const [row] = await prisma.rateLimit.findMany();
+    assert.match(row.key, /^login:[0-9a-f]{64}$/);
+    // The limit ends by itself.
+    await prisma.rateLimit.updateMany({ data: { resetAt: new Date(Date.now() - 1000) } });
+    assert.equal(await attempt(1, "another-test-password"), 200);
   });
 });

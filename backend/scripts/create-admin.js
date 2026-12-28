@@ -21,9 +21,10 @@ const terminal = createInterface({ input: process.stdin, output, terminal: true 
 // Asks again until the answer is valid.
 async function ask(question, schema, hidden = false) {
   while (true) {
-    process.stdout.write(question);
+    // readline has to know the question: it redraws the line and would erase any other text.
+    const typed = terminal.question(question);
     isHidden = hidden;
-    const answer = await terminal.question("");
+    const answer = await typed;
     isHidden = false;
     if (hidden) process.stdout.write("\n");
 

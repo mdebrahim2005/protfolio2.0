@@ -4,10 +4,11 @@ import { TextLink } from "@/components/ui/text-link";
 import { getProfile, whatsappUrl } from "@/lib/content";
 
 export async function Contact() {
-  const { email, whatsapp, socialLinks } = await getProfile();
+  const { email, whatsapp, meetingUrl, socialLinks } = await getProfile();
   const links = [
     email && { term: "Email", label: email, href: `mailto:${email}` },
     whatsapp && { term: "WhatsApp", label: whatsapp, href: whatsappUrl(whatsapp) },
+    meetingUrl && { term: "Google Meet", label: "Book a meeting", href: meetingUrl },
     ...socialLinks.map(({ label, url }) => ({
       term: label,
       label: url.replace(/\/$/, "").split("/").pop(),

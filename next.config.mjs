@@ -2,6 +2,7 @@ import { API_URL } from "./src/lib/api-url.mjs";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
   // The browser calls /api/... on this site and Next.js passes it on to Express.

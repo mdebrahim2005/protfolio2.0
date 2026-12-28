@@ -24,6 +24,7 @@ export function accountRouter({ prisma, loginLimit }) {
         { in: "body", field: "currentPassword", message: "This is not your current password" },
       ]);
     }
+    await loginLimit.resetKey(req.visitor);
     await prisma.admin.update({
       where: { id: req.admin.id },
       data: {

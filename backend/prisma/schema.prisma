@@ -47,6 +47,7 @@ model Profile {
   goal         String?
   email        String?
   whatsapp     String?
+  meetingUrl   String? // booking page in Google Calendar
   heroImageId  String?      @db.Uuid
   aboutImageId String?      @db.Uuid
   updatedAt    DateTime     @updatedAt
@@ -220,4 +221,15 @@ model Message {
   createdAt DateTime @default(now())
 
   @@index([isRead, createdAt])
+}
+
+// ---------- Protection ----------
+
+// Failed logins and sent messages per visitor, see src/lib/rate-limit-store.js.
+model RateLimit {
+  key     String   @id // a hash, never the address of the visitor
+  hits    Int
+  resetAt DateTime @db.Timestamptz(3)
+
+  @@index([resetAt])
 }

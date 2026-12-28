@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import express from "express";
 import { z } from "zod";
-import { createApp } from "../src/app.js";
+import { createApp } from "../src/create-app.js";
 import { parseEnv } from "../src/config/env.js";
 import { sendSuccess } from "../src/lib/response.js";
 import { errorHandler } from "../src/middleware/error-handler.js";
@@ -134,4 +134,16 @@ test("missing settings are named without showing values", () => {
     () => parseEnv({ DATABASE_URL: "mysql://user:hunter2@host/db" }),
     (error) => /DATABASE_URL/.test(error.message) && /CORS_ORIGINS/.test(error.message) && !/hunter2/.test(error.message),
   );
+});
+
+test("limits count each visitor of the site apart, but only with the secret", async () => {
+  const secret = "s".repeat(32);
+  const url = await start(createApp({ env: { ...env, PROXY_SECRET: secret }, prisma: workingDatabase, limits: { all: 1 } }));
+  const visit = async (address, proof) =>
+    (await fetch(`${url}/health`, { headers: { "x-visitor-address": address, "x-proxy-secret": proof } })).status;
+
+  assert.deepEqual([await visit("203.0.113.1", secret), await visit("203.0.113.1", secret)], [200, 429]);
+  assert.equal(await visit("203.0.113.2", secret), 200);
+  // Made-up addresses without the secret all count as the same visitor.
+  assert.deepEqual([await visit("203.0.113.3", "guess"), await visit("203.0.113.4", "guess")], [200, 429]);
 });

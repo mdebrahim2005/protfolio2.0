@@ -18,6 +18,8 @@ export async function adminApi(method, path, body) {
 // A change to something visitors can see.
 export async function changeContent(method, path, body) {
   const result = await adminApi(method, path, body);
-  await refreshPublicSite();
+  // The change is already stored. If only this step fails, saving still counts as a success:
+  // the site then shows the change within the hour.
+  await refreshPublicSite().catch((error) => console.warn("The public site was not refreshed:", error));
   return result;
 }

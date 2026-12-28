@@ -1,5 +1,6 @@
+import { isIP } from "node:net";
 import cors from "cors";
-import { rateLimit } from "express-rate-limit";
+import { ipKeyGenerator, rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import { AppError } from "../lib/app-error.js";
 
@@ -26,12 +27,24 @@ export function trustedOriginOnly(allowedOrigins) {
   };
 }
 
-// Counts requests per visitor. With onlyFailures, successful requests are free.
-export function requestLimit({ limit, minutes = 15, onlyFailures = false }) {
+// Visitors reach the API through the Next.js site, so every connection comes from there.
+// The site passes on the visitor's own address, and the shared secret proves it did.
+export function visitorAddress(secret) {
+  return (req, res, next) => {
+    const isFromSite = Boolean(secret) && req.get("x-proxy-secret") === secret;
+    const passedOn = isFromSite ? req.get("x-visitor-address") : null;
+    req.visitor = ipKeyGenerator(passedOn && isIP(passedOn) ? passedOn : req.ip);
+    next();
+  };
+}
+
+// Counts requests per visitor. Without a store it counts in memory.
+export function requestLimit({ limit, store, minutes = 15 }) {
   return rateLimit({
     windowMs: minutes * 60 * 1000,
     limit,
-    skipSuccessfulRequests: onlyFailures,
+    store,
+    keyGenerator: (req) => req.visitor,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     handler: (req, res, next) =>

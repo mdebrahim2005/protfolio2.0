@@ -18,10 +18,11 @@ export const site = {
   url: getSiteUrl(),
 };
 
+// `needs`: the content without which the section is not shown.
 export const navLinks = [
   { label: "About", href: "/#about" },
-  { label: "Skills", href: "/#skills" },
+  { label: "Skills", href: "/#skills", needs: "skills" },
   { label: "Projects", href: "/#projects" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/#services", needs: "services" },
   { label: "Contact", href: "/#contact" },
 ];

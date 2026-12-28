@@ -1,14 +1,18 @@
 import Link from "next/link";
-import { getPosts, getProfile, getSocialLinks } from "@/lib/content";
-import { navLinks } from "@/lib/site";
+import { getNavLinks, getPosts, getProfile, getSocialLinks } from "@/lib/content";
 import { Container } from "./container";
 
 const linkClasses =
   "flex min-h-11 items-center underline-offset-4 transition-colors hover:text-accent hover:underline";
 
 export async function SiteFooter() {
-  const [profile, posts, socialLinks] = await Promise.all([getProfile(), getPosts(), getSocialLinks()]);
-  const pages = posts.length > 0 ? [...navLinks, { label: "Blog", href: "/blog" }] : navLinks;
+  const [profile, links, posts, socialLinks] = await Promise.all([
+    getProfile(),
+    getNavLinks(),
+    getPosts(),
+    getSocialLinks(),
+  ]);
+  const pages = posts.length > 0 ? [...links, { label: "Blog", href: "/blog" }] : links;
 
   return (
     <footer>

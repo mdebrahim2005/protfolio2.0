@@ -93,6 +93,13 @@ export const contactDetailsSchema = z.object({
   whatsapp: optional(
     z.string().trim().regex(/^\+[\d\s-]{8,20}$/, "Start with + and the country code, for example +880 1700-000000"),
   ),
+  // Only Google's own booking pages, so visitors always land where the button says.
+  meetingUrl: optional(
+    z.string().trim().regex(
+      /^https:\/\/(calendar\.app\.google|calendar\.google\.com\/calendar)\/\S+$/,
+      "Paste the link of your Google booking page. It starts with https://calendar.app.google/",
+    ),
+  ),
 });
 
 export const socialLinkSchema = z.object({ label: requiredText(40), url: webAddress, position });

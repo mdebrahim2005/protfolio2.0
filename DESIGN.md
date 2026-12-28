@@ -17,4 +17,11 @@ Values live in `src/app/globals.css`. See everything at `/style-guide` while run
 - Radius: `rounded-control` for buttons and inputs, `rounded-card` for cards.
 - Tailwind's default colors, text sizes and radii are switched off. Use the tokens.
 - Layout: design for phones first, then `md:` and `lg:`. Use `Container` and `Section` for width and spacing.
+- 3D: the home page opens with a website that comes apart into interface, server and database while you
+  scroll. `src/components/story/site-model.js` builds the shapes, `site-scene.js` moves them (`poses`), and
+  `src/lib/stack-layers.js` holds the text. It uses the color tokens, so it follows the theme.
+  Pictures of projects stand up and turn with `Tilt`.
+- Background: `SkillBackground` moves the logos of known skills behind every public page. A new logo is
+  one entry in `src/lib/skill-logos.js`.
+- Headings: `AnimatedText` turns the letters into place. `Section` already uses it.
 - Motion: use `Reveal`, or `m` from `framer-motion/m`. `motion.*` throws an error by design.

@@ -5,9 +5,8 @@ import * as m from "framer-motion/m";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
-import { navLinks } from "@/lib/site";
 
-export function MobileMenu() {
+export function MobileMenu({ links }) {
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef(null);
 
@@ -51,7 +50,7 @@ export function MobileMenu() {
             className="absolute inset-x-0 top-full border-b border-border bg-background px-5 pb-5"
           >
             <ul>
-              {navLinks.map((link) => (
+              {links.map((link) => (
                 <li key={link.href} className="border-b border-border last:border-0">
                   <Link
                     href={link.href}

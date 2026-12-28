@@ -26,12 +26,13 @@ npm run dev
 - `npm test`: all tests. The database tests need `TEST_DATABASE_URL`, and are skipped without it. They empty that database.
 - `npm run db:migrate`: after changing `prisma/schema.prisma`, creates and applies a migration. Then run `npm run db:generate`.
 - `npm run db:deploy`: applies existing migrations. Use this one in production.
+- `npm run db:backup`: saves the whole database, images included, in `backups/`. `npm run db:restore -- backups/NAME.dump` puts it back and replaces what is there.
 - `npm run db:studio`: look at the data in a browser.
 
 ## Structure
 
 - `src/server.js` reads the settings and starts the app
-- `src/app.js` the order of middleware and routes
+- `src/create-app.js` the order of middleware and routes
 - `src/config/` checks environment variables
 - `src/middleware/` security, validation, errors
 - `src/routes/` endpoints. Everything in `src/routes/admin/` needs a login

@@ -1,4 +1,5 @@
-import { createApp } from "./app.js";
+import "express"; // Vercel recognises the server file by this import.
+import { createApp } from "./create-app.js";
 import { parseEnv } from "./config/env.js";
 import { createPrisma } from "./lib/prisma.js";
 

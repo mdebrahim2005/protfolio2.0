@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Tilt } from "@/components/motion/tilt";
 import { mediaUrl } from "@/lib/media";
 
 // Shows the screenshot, or the project name when there is no screenshot yet.
@@ -6,7 +7,7 @@ export function ProjectCover({ project, sizes, preload = false }) {
   const { cover, title } = project;
 
   return (
-    <div className="relative aspect-12/5 overflow-hidden rounded-card border border-border bg-raised">
+    <Tilt className="relative aspect-12/5 overflow-hidden rounded-card border border-border bg-raised">
       {cover ? (
         <Image
           src={mediaUrl(cover.id)}
@@ -23,6 +24,6 @@ export function ProjectCover({ project, sizes, preload = false }) {
           <span className="relative font-display text-heading font-semibold tracking-tight">{title}</span>
         </div>
       )}
-    </div>
+    </Tilt>
   );
 }

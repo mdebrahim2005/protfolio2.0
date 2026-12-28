@@ -10,6 +10,7 @@ const envSchema = z.object({
     .transform((value) => value.split(",").map((origin) => origin.trim()).filter(Boolean))
     .pipe(z.array(z.url({ protocol: /^https?$/ }).transform((url) => new URL(url).origin)).min(1)),
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),
+  PROXY_SECRET: z.union([z.literal(""), z.string().min(32, "must have at least 32 characters")]).optional(),
 });
 
 // Checks all settings at once. The message names the settings, never their values.

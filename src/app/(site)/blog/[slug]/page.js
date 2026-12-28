@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/container";
+import { AnimatedText } from "@/components/motion/animated-text";
 import { TextLink } from "@/components/ui/text-link";
 import { getPost, getPosts } from "@/lib/content";
 import { formatDate } from "@/lib/format-date";
@@ -44,7 +45,9 @@ export default async function PostPage({ params }) {
   return (
     <Container as="article" className="py-10 md:py-14">
       <TextLink href="/blog">All posts</TextLink>
-      <h1 className="mt-6 max-w-4xl text-display">{post.title}</h1>
+      <h1 className="mt-6 max-w-4xl text-display">
+        <AnimatedText text={post.title} immediate />
+      </h1>
       <p className="mt-5 text-muted">
         <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
       </p>

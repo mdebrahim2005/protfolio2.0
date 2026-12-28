@@ -1,13 +1,13 @@
 import { About } from "@/components/sections/about";
 import { Blog } from "@/components/sections/blog";
 import { Contact } from "@/components/sections/contact";
-import { Hero } from "@/components/sections/hero";
 import { Education, Experience } from "@/components/sections/journey";
 import { Process } from "@/components/sections/process";
 import { Projects } from "@/components/sections/projects";
 import { Services } from "@/components/sections/services";
 import { Skills } from "@/components/sections/skills";
 import { Testimonials } from "@/components/sections/testimonials";
+import { SiteStory } from "@/components/story/site-story";
 import { getProfile, getSocialLinks } from "@/lib/content";
 import { pageMetadata } from "@/lib/page-metadata";
 import { site } from "@/lib/site";
@@ -35,7 +35,7 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personData).replace(/</g, "\\u003c") }}
       />
-      <Hero />
+      <SiteStory />
       <About />
       <Skills />
       <Projects />

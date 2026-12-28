@@ -1,14 +1,29 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { API_TIMEOUT, API_URL } from "./api-url.mjs";
+import { navLinks } from "./site";
+
+// The API is briefly away while it restarts, which happens on every saved file during
+// development. So a lost connection is tried again for about ten seconds.
+async function fetchWithRetry(url, retries = 12) {
+  try {
+    return await fetch(url, { signal: AbortSignal.timeout(API_TIMEOUT) });
+  } catch (error) {
+    if (retries === 0 || error.name === "TimeoutError") throw error;
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    return fetchWithRetry(url, retries - 1);
+  }
+}
 
 // All public content, in one request to the API. Next.js keeps the answer, so
 // visitors do not wait for the database. Saving in /admin clears it at once.
+// It is refreshed every hour, but an old copy may be used for a month: when the API is
+// down, visitors keep seeing the site instead of an error.
 async function getContent() {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 300, revalidate: 3600, expire: 30 * 24 * 3600 });
   cacheTag("content");
 
-  const response = await fetch(`${API_URL}/content`, { signal: AbortSignal.timeout(API_TIMEOUT) });
+  const response = await fetchWithRetry(`${API_URL}/content`);
   if (!response.ok) throw new Error(`The API answered ${response.status} for /content`);
   const { data } = await response.json();
   if (!data.profile) throw new Error("The database has no profile yet. Run: npm run db:seed (in backend)");
@@ -17,6 +32,12 @@ async function getContent() {
 
 export async function getProfile() {
   return (await getContent()).profile;
+}
+
+// The menu without links to sections that are empty, and so not on the page.
+export async function getNavLinks() {
+  const content = await getContent();
+  return navLinks.filter(({ needs }) => !needs || content[needs].length > 0);
 }
 
 // Links shown in the footer and the Contact section.

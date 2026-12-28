@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { getProfile } from "@/lib/content";
-import { navLinks } from "@/lib/site";
+import { MeetingIcon } from "@/components/ui/icons";
+import { getNavLinks, getProfile } from "@/lib/content";
 import { Container } from "./container";
 import { MobileMenu } from "./mobile-menu";
 
 export async function SiteHeader() {
-  const { name } = await getProfile();
+  const [{ name, meetingUrl }, links] = await Promise.all([getProfile(), getNavLinks()]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
@@ -18,7 +18,7 @@ export async function SiteHeader() {
         <div className="flex items-center gap-1">
           <nav aria-label="Main" className="hidden md:block">
             <ul className="flex">
-              {navLinks.map((link) => (
+              {links.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -30,8 +30,21 @@ export async function SiteHeader() {
               ))}
             </ul>
           </nav>
+          {meetingUrl && (
+            <a
+              href={meetingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Book a meeting on Google Meet"
+              className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-control text-accent transition-colors hover:bg-raised lg:px-3"
+            >
+              <MeetingIcon className="size-6" />
+              <span className="font-medium max-lg:sr-only">Book a meeting</span>
+              <span className="sr-only"> (opens Google Calendar in a new tab)</span>
+            </a>
+          )}
           <ThemeToggle />
-          <MobileMenu />
+          <MobileMenu links={links} />
         </div>
       </Container>
     </header>

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/container";
+import { AnimatedText } from "@/components/motion/animated-text";
 import { ProjectCover } from "@/components/project/project-cover";
 import { Button } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
@@ -49,7 +50,9 @@ export default async function ProjectPage({ params }) {
   return (
     <Container as="article" className="py-10 md:py-14">
       <TextLink href="/projects">All projects</TextLink>
-      <h1 className="mt-6 text-display">{project.title}</h1>
+      <h1 className="mt-6 text-display">
+        <AnimatedText text={project.title} immediate />
+      </h1>
       <p className="mt-5 max-w-2xl text-lead text-muted">{project.summary}</p>
       <div className="mt-8 flex flex-wrap gap-3">
         {project.liveUrl && <Button href={project.liveUrl}>Open the live site</Button>}
@@ -66,15 +69,21 @@ export default async function ProjectPage({ params }) {
 
       <div className="mt-14 grid gap-12 md:grid-cols-[3fr_2fr] lg:gap-20">
         <div>
-          <h2 className="text-subheading">What it does</h2>
-          <LinedList items={project.features} />
-          <h2 className="mt-12 text-subheading">How it works</h2>
-          <p className="mt-4 max-w-prose">{project.details}</p>
+          {project.features.length > 0 && (
+            <div className="mb-12">
+              <h2 className="text-subheading">What it does</h2>
+              <LinedList items={project.features} />
+            </div>
+          )}
+          <h2 className="text-subheading">How it works</h2>
+          <p className="mt-4 max-w-prose whitespace-pre-line">{project.details}</p>
         </div>
-        <div>
-          <h2 className="text-subheading">Built with</h2>
-          <LinedList items={project.skills} />
-        </div>
+        {project.skills.length > 0 && (
+          <div>
+            <h2 className="text-subheading">Built with</h2>
+            <LinedList items={project.skills} />
+          </div>
+        )}
       </div>
 
       {next.slug !== project.slug && (
