@@ -3,5 +3,5 @@
   "framework": "express",
   "regions": ["sin1"],
   "buildCommand": "npm run db:generate && npm run db:deploy && node prisma/seed.js",
-  "ignoreCommand": "[ \"$VERCEL_ENV\" != \"production\" ]"
+  "ignoreCommand": "[ \"$VERCEL_ENV\" = \"preview\" ]"
 }

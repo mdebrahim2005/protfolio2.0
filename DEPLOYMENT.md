@@ -24,7 +24,7 @@ Never put these values in Git. Give each project only its own values, for the Pr
 | 1 API | `PROXY_SECRET` | 64 random characters, see `.env.example` |
 | 2 Site | `API_URL` | address of project 1, without `/` at the end |
 | 2 Site | `PROXY_SECRET` | the same as in project 1 |
-| 2 Site | `NEXT_PUBLIC_SITE_URL` | only with your own domain, for example `https://example.com` |
+| 2 Site | `NEXT_PUBLIC_SITE_URL` | main address of the site, now `https://mdibrahim5.vercel.app` |
 
 ## First deployment
 
