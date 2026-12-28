@@ -77,6 +77,6 @@ redeploy both.
   Neon can also go back in time, but only for a short period on the free plan.
 - **Test a backup:** restore it on your own computer with `npm run db:restore -- backups/NAME.dump`.
 - **Problems:** open `/health` of project 1, then Logs of that project in Vercel.
-- **Forgotten password:** `node --env-file=.env.live scripts/create-admin.js` after adding `DATABASE_URL` to `.env.live`.
+- **Forgotten password:** `node --env-file=.env.live scripts/create-admin.js` after adding `DATABASE_URL` and `CORS_ORIGINS` to `.env.live`.
 - **Packages, every few months:** `npm outdated` and `npm audit` here and in `backend`, then `npm test` in `backend`.
 - **A leaked secret:** change `PROXY_SECRET` in both projects, or reset the password in Neon, and redeploy.
