@@ -40,6 +40,9 @@ Never put these values in Git. Give each project only its own values, for the Pr
 
 ### Move data
 
+The first API build puts the starting content (`backend/prisma/seed.js`) in an empty database. It never changes a
+database that already has a profile. The steps below are for the admin login, and for moving a whole local database.
+
 In `backend`, create `.env.live` (Git ignores it) with one line, the direct Neon address:
 `DATABASE_URL_UNPOOLED=postgresql://...`. Then:
 
