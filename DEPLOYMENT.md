@@ -81,6 +81,7 @@ redeploy both.
   public web API for all tables. A test checks this.
 - **Test a backup:** restore it on your own computer with `npm run db:restore -- backups/NAME.dump`.
 - **Problems:** open `/health` of project 1, then Logs of that project in Vercel.
-- **Forgotten password:** `node --env-file=.env.live scripts/create-admin.js` with the Supabase snippet and `CORS_ORIGINS` in `.env.live`.
+- **Live admin login, new or forgotten:** double-click `live-admin.cmd`. It asks for Copy Snippet on the database page
+  in Vercel, then for the email and a new password.
 - **Packages, every few months:** `npm outdated` and `npm audit` here and in `backend`, then `npm test` in `backend`.
 - **A leaked secret:** change `PROXY_SECRET` in both projects, or reset the database password in Supabase, and redeploy.

@@ -34,4 +34,4 @@ API tests: 39 of 39. Lint and production build: no errors.
 - After the new design, Lighthouse for a simulated phone: performance 75 (was 65), accessibility 100, best practices 100,
   SEO 100, largest paint 2.2 s. The rest of the performance score is JavaScript for the animations.
 - Not tested: real phones, Safari and Firefox, and a screen reader.
-- Only testable after deployment: Vercel itself, HTTPS, Neon, and visitor addresses behind Vercel.
+- Only testable after deployment: Vercel itself, HTTPS, Supabase, and visitor addresses behind Vercel.
