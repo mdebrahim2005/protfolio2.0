@@ -1,6 +1,6 @@
 # Deployment on Vercel
 
-The site runs as two Vercel projects from this one GitHub repository, with a Neon PostgreSQL database.
+The site runs as two Vercel projects from this one GitHub repository, with a Supabase PostgreSQL database.
 
 | Address | Answered by |
 |---|---|
@@ -18,7 +18,7 @@ Never put these values in Git. Give each project only its own values, for the Pr
 
 | Project | Name | Value |
 |---|---|---|
-| 1 API | `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | added by the Neon integration |
+| 1 API | `SUPABASE_POSTGRES_URL`, `SUPABASE_POSTGRES_URL_NON_POOLING` | added by the Supabase integration, which adds more names that are not used |
 | 1 API | `CORS_ORIGINS` | address of the site, for example `https://example.vercel.app`. Several: separate with commas |
 | 1 API | `TRUST_PROXY` | `1` |
 | 1 API | `PROXY_SECRET` | 64 random characters, see `.env.example` |
@@ -30,7 +30,8 @@ Never put these values in Git. Give each project only its own values, for the Pr
 
 1. Put a strong password on the admin account (`/admin/settings`), and push the code to GitHub.
 2. Vercel, Add New Project: import the repository with Root Directory `backend`. Add the settings of project 1.
-3. In that project: Storage, create a Neon database (region Singapore, PostgreSQL 18), connected to Production only.
+3. In that project: Storage, create a Supabase database (region Singapore, Free), connected to Production only, with the
+   Connection Name `SUPABASE`.
    Then deploy. Every deployment also applies new database migrations.
 4. Copy the content of your computer to the live database, see "Move data" below.
 5. Open `https://<project 1>/health`. It must say `"database":"connected"`.
@@ -43,8 +44,7 @@ Never put these values in Git. Give each project only its own values, for the Pr
 The first API build puts the starting content (`backend/prisma/seed.js`) in an empty database. It never changes a
 database that already has a profile. The steps below are for the admin login, and for moving a whole local database.
 
-In `backend`, create `.env.live` (Git ignores it) with one line, the direct Neon address:
-`DATABASE_URL_UNPOOLED=postgresql://...`. Then:
+In `backend`, create `.env.live` (Git ignores it) with the lines from Copy Snippet on the database page in Vercel. Then:
 
 ```
 npm run db:backup
@@ -74,9 +74,13 @@ redeploy both.
 - **Undo a bad deployment:** Deployments, choose the last good one, Instant Rollback. The database is not rolled back.
 - **Backup, once a month and before big changes:** `node --env-file=.env.live scripts/backup.js backup` in `backend`.
   Keep a copy outside this computer. The file contains messages from visitors and the password hash: keep it private.
-  Neon can also go back in time, but only for a short period on the free plan.
+  The free Supabase plan makes no backups for you.
+- **Pausing:** Supabase pauses a free database after about 7 quiet days. Three visits a day to `/health` (`crons` in
+  `backend/vercel.json`) keep it awake. If it is paused anyway, open the project in Supabase and choose Restore.
+- **New table:** its migration also needs `ALTER TABLE "Name" ENABLE ROW LEVEL SECURITY;`, because Supabase has a
+  public web API for all tables. A test checks this.
 - **Test a backup:** restore it on your own computer with `npm run db:restore -- backups/NAME.dump`.
 - **Problems:** open `/health` of project 1, then Logs of that project in Vercel.
-- **Forgotten password:** `node --env-file=.env.live scripts/create-admin.js` after adding `DATABASE_URL` and `CORS_ORIGINS` to `.env.live`.
+- **Forgotten password:** `node --env-file=.env.live scripts/create-admin.js` with the Supabase snippet and `CORS_ORIGINS` in `.env.live`.
 - **Packages, every few months:** `npm outdated` and `npm audit` here and in `backend`, then `npm test` in `backend`.
-- **A leaked secret:** change `PROXY_SECRET` in both projects, or reset the password in Neon, and redeploy.
+- **A leaked secret:** change `PROXY_SECRET` in both projects, or reset the database password in Supabase, and redeploy.

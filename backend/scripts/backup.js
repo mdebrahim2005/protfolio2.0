@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { getDirectDatabaseUrl } from "../src/config/database-url.js";
 
 // Saves the whole database, images included, in one file, or puts such a file back.
 //   npm run db:backup
@@ -36,7 +37,7 @@ function run(name, args, url) {
 }
 
 const [command, file] = process.argv.slice(2);
-const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+const url = getDirectDatabaseUrl(process.env);
 if (!url) {
   console.error("DATABASE_URL is not set");
   process.exit(1);

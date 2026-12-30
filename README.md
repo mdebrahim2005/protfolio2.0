@@ -39,7 +39,7 @@ and Tailwind CSS on the frontend, with Node.js, Prisma and PostgreSQL behind it.
 | Design | Tailwind CSS, own design tokens | Dark and light theme, phone to desktop |
 | Animation | Framer Motion, CSS 3D | Text animation, moving logos, 3D cards |
 | API | Node.js, Express | Public content, contact form, admin endpoints |
-| Database | PostgreSQL (Neon), Prisma ORM | Content, images, messages and sessions |
+| Database | PostgreSQL (Supabase), Prisma ORM | Content, images, messages and sessions |
 | Security | Zod, Helmet, bcrypt, rate limits | Checks input, protects the login, limits spam |
 | Hosting | Vercel | Site and API, deployed on every push to `main` |
 

@@ -4,6 +4,7 @@ import express from "express";
 import { z } from "zod";
 import { createApp } from "../src/create-app.js";
 import { parseEnv } from "../src/config/env.js";
+import { getPoolConfig } from "../src/lib/prisma.js";
 import { sendSuccess } from "../src/lib/response.js";
 import { errorHandler } from "../src/middleware/error-handler.js";
 import { validate } from "../src/middleware/validate.js";
@@ -134,6 +135,17 @@ test("missing settings are named without showing values", () => {
     () => parseEnv({ DATABASE_URL: "mysql://user:hunter2@host/db" }),
     (error) => /DATABASE_URL/.test(error.message) && /CORS_ORIGINS/.test(error.message) && !/hunter2/.test(error.message),
   );
+});
+
+test("Supabase is preferred, and its certificate is checked", () => {
+  const supabase = "postgres://user:pw@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?sslmode=require&supa=x";
+  const { DATABASE_URL } = parseEnv({ DATABASE_URL: "postgresql://user@localhost/other", SUPABASE_POSTGRES_URL: supabase, CORS_ORIGINS: "http://localhost:3000" });
+  assert.equal(DATABASE_URL, supabase);
+
+  const pool = getPoolConfig(supabase);
+  assert.doesNotMatch(pool.connectionString, /sslmode/);
+  assert.match(pool.ssl.ca, /BEGIN CERTIFICATE/);
+  assert.equal(getPoolConfig("postgresql://user@localhost/other").ssl, undefined);
 });
 
 test("limits count each visitor of the site apart, but only with the secret", async () => {

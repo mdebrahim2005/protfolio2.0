@@ -3,5 +3,10 @@
   "framework": "express",
   "regions": ["sin1"],
   "buildCommand": "npm run db:generate && npm run db:deploy && node prisma/seed.js",
+  "crons": [
+    { "path": "/health", "schedule": "0 1 * * *" },
+    { "path": "/health", "schedule": "0 9 * * *" },
+    { "path": "/health", "schedule": "0 17 * * *" }
+  ],
   "ignoreCommand": "[ \"$VERCEL_ENV\" = \"preview\" ]"
 }

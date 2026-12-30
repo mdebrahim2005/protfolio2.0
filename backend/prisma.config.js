@@ -1,4 +1,5 @@
 import { defineConfig } from "prisma/config";
+import { getDirectDatabaseUrl } from "./src/config/database-url.js";
 
 // Prisma 7 does not read .env by itself. Hosted environments have no .env file.
 try {
@@ -10,6 +11,5 @@ try {
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: { path: "prisma/migrations" },
-  // Migrations need a direct connection. Neon gives one next to its shared (pooled) address.
-  datasource: { url: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL || "" },
+  datasource: { url: getDirectDatabaseUrl(process.env) ?? "" },
 });

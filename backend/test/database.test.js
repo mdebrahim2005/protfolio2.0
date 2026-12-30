@@ -124,3 +124,10 @@ test("a second profile is refused", options, () =>
     /Profile_single_row/,
   ),
 );
+
+test("every table is closed to Supabase's public web API", options, async () => {
+  const open = await prisma.$queryRaw`
+    SELECT relname::text FROM pg_class
+    WHERE relnamespace = 'public'::regnamespace AND relkind = 'r' AND NOT relrowsecurity`;
+  assert.deepEqual(open, []);
+});

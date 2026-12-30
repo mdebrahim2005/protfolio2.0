@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { getDatabaseUrl } from "./database-url.js";
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -15,7 +16,7 @@ const envSchema = z.object({
 
 // Checks all settings at once. The message names the settings, never their values.
 export function parseEnv(source) {
-  const result = envSchema.safeParse(source);
+  const result = envSchema.safeParse({ ...source, DATABASE_URL: getDatabaseUrl(source) });
   if (result.success) return result.data;
 
   const problems = result.error.issues.map((issue) => `- ${issue.path[0]}: ${issue.message}`);
